@@ -51,7 +51,7 @@ Moreover, once the model is fully loaded, you can refer to it from other places 
 
 ```
 
-    Blog.query({});
+    Blog.find();
 
 ```
 
@@ -59,7 +59,8 @@ Kingslanding also keep the list of loaded models in `server.models` associative 
 
 ```
 
-    server.models.blog.query({});
+    server.models.blog.find();
 
 ```
 
+Mongoose [model](http://mongoosejs.com/docs/models.html) is a very useful in terms of finding, updating and removing records in database collection. Please refer to documentation for more usage. 
