@@ -1,6 +1,4 @@
-Kingslanding uses [Mongoose](http://mongoosejs.com) for schema definition and model creation.
-
-The following `Blog` schema stored as a module in `blogs.js` where fields schema is specified in `fields` section. Mongoose supports model options which can be specified in `options` section.
+At Kingslanding each model refers to a module. For instance, the following `Blog` schema is stored in `blogs.js` where schema is defined in `fields` section as a [Mongoose](http://mongoosejs.com) schema object.
 
 ```
 
@@ -26,7 +24,9 @@ module.exports = {
 
 ```
 
-Each schema is associated with a mongo database collection, therefore you can specify the collection name in key `collection`. If you want to add `createdAt` and `updatedAt` datetime field, you can also add a key `timestamps`. In order to add an index to speed up collection access, you can add a field name under `indexes`.
+Mongoose schema supports quite a few options. Just to name a few, 
 
-For complete definition on `fields`, `options`, `methods`, `indexes` and `virtuals`, please refer to Mongoose [Guide](http://mongoosejs.com/docs/guide.html).
+* `collection` specifies the mongo database collection name
+* `createdAt` and `updatedAt` datetime can be automatically attached with option `timestamps`
 
+Since Mongoose allows you to have fields indexed, Kingslanding put their definition under `indexes` section. Of course Mongoose has a lot to offer, for complete definition on `fields`, `options`, `methods`, `indexes` and `virtuals`, please refer to Mongoose [Guide](http://mongoosejs.com/docs/guide.html).
