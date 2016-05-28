@@ -27,3 +27,8 @@ module.exports = {
 Each schema is associated with a mongo database collection, therefore you can specify the collection name in key `collection`. If you want to add `createdAt` and `updatedAt` datetime field, you can also add a key `timestamps`.
 
 
+
+
+
+Please refer to all `fields`, `options`, `methods`, `indexes` and `virtuals` definition in Mongoose [Guide](http://mongoosejs.com/docs/guide.html).
+
