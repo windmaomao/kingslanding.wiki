@@ -1,22 +1,29 @@
 Kingslanding uses [Mongoose](http://mongoosejs.com) for schema definition and model creation.
 
-`blog.js` (copied from Mongoose [documentation](http://mongoosejs.com/docs/guide.html))
+The following `Blog` schema stored as a module in `blogs.js` where fields schema is specified in `fields` section. Mongoose supports model options which can be specified in `options` section.
+
 ```
 
 var mongoose = require('mongoose');
 var Schema = mongoose.Schema;
 
 module.exports = {
-  title:  String,
-  author: String,
-  body:   String,
-  comments: [{ body: String, date: Date }],
-  date: { type: Date, default: Date.now },
-  hidden: Boolean,
-  meta: {
-    votes: Number,
-    favs:  Number
-  }
+    fields: {
+        title: { type: String },
+    },
+    options: {
+        collection: 'blog',
+        versionKey: false,
+        timestamps: {},
+        runValidators: false
+    },
+    methods: {},
+    indexes: {},
+    virtuals: {}
 };
 
 ```
+
+Each schema is associated with a mongo database collection, therefore you can specify the collection name in key `collection`. If you want to add `createdAt` and `updatedAt` datetime field, you can also add a key `timestamps`.
+
+
